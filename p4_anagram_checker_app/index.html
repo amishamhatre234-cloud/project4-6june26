@@ -1,0 +1,80 @@
+<html>
+<head>
+<title>
+          Anagram Checker App by kamal sir 
+</title>
+<style>  
+         *{ font-size: 40px;    text-align: center;   font-family:Courier;}
+          .fc{border:solid;    padding:1%;  width:60%;   margin:auto;
+      border-radius:30px;
+                 background-color:gainsboro;
+}
+            body{background-color:mintcream;}
+        
+</style>
+<script>
+               function check(event)
+        {
+                 event.preventDefault();
+                 let s1 = document.getElementById("id_s1");
+                  let s2 = document.getElementById("id_s2");
+                 let msg = document.getElementById("id_msg");
+                 
+                if (s1.value ==="")
+               {
+                    alert("string shud not be empty");
+                     msg.textContent = "";
+                    s1.focus();
+                    return ;
+           }
+         
+                if (s1.value.trim() ==="")
+               {
+                    alert("string shud not be black spaces");
+                     s1.value = "";
+                    msg.textContent = "";
+                    s1.focus();
+                     return ;
+           }
+                if (s2.value ==="")
+               {
+                    alert("string shud not be empty");
+                    msg.textContent = "";
+                    s2.focus();
+                    return ;
+           }
+                 if (s2.value.trim() ==="")
+               {
+                    alert("string shud not be black spaces");
+                     s2.value = "";
+                    msg.textContent = "";
+                    s2.focus();
+                     return ;
+           }
+
+             let ss1 = s1.value.split("").sort().join("");
+             let ss2 = s2.value.split("").sort().join("");
+              
+           if (ss1 === ss2)
+                   msg.textContent = "strings are anagram";
+           else
+                   msg.textContent = "strings is not anagram";
+}
+</script>
+
+</head>
+<body>
+                <h1> Anagram Checker App by kamal sir </h1>
+               <div class = "fc">
+                 <form onsubmit="check(event)">
+                        <input type = "text"      id="id_s1"
+placeholder = "Enter First String"/>
+                     <input type = "text"      id="id_s2"
+placeholder = "Enter First String"/>
+                 <br/><br/>
+                 <input type = "submit"    value="check for Anagram"/>
+</form>
+<h2 id="id_msg"></h2>
+</div>
+</body>
+</html>
